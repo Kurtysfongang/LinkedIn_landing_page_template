@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinkedIn – Connexion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0a66c2;
+      --blue-dark: #004182;
+      --bg: #f3f2ef;
+      --text: #000000e6;
+      --muted: #00000099;
+      --border: #00000029;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--white);
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+    }
+    nav svg { width: 34px; height: 34px; }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px 80px;
+      gap: 64px;
+    }
+
+    /* HERO TEXT */
+    .hero {
+      max-width: 408px;
+      padding-top: 48px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #8f5849;
+      letter-spacing: -.5px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 24px;
+      width: 100%;
+      max-width: 396px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    }
+    .card h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color .15s;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px var(--blue);
+    }
+
+    .forgot {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 4px;
+      text-decoration: none;
+    }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background .15s;
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .btn-google {
+      width: 100%;
+      padding: 12px;
+      background: var(--white);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      border: 1px solid var(--muted);
+      border-radius: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .15s;
+    }
+    .btn-google:hover { background: #f5f5f5; }
+
+    .register {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .register a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .register a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 4px; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      main { flex-direction: column; align-items: center; padding-top: 24px; }
+      .hero { padding-top: 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <!-- LinkedIn logo SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="#0a66c2">
+    <path d="M34 2.5A2.5 2.5 0 0 0 31.5 0h-29A2.5 2.5 0 0 0 0 2.5v29A2.5 2.5 0 0 0 2.5 34h29A2.5 2.5 0 0 0 34 31.5zM10.1 28.5H5.2V13h4.9zm-2.45-17.6a2.84 2.84 0 1 1 0-5.68 2.84 2.84 0 0 1 0 5.68zM28.8 28.5h-4.9v-7.55c0-1.8-.03-4.12-2.51-4.12-2.51 0-2.89 1.96-2.89 3.99v7.68h-4.9V13h4.7v2.12h.07a5.15 5.15 0 0 1 4.64-2.55c4.96 0 5.88 3.27 5.88 7.52z"/>
+  </svg>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="hero">
+    <h1>Welcome to your professional community</h1>
+  </div>
+
+  <div class="card">
+    <h2>Connexion</h2>
+
+    <!-- Formulaire corrigé pour GoPhish -->
+    <form id="loginForm" method="post" action="">
+      <div class="field">
+        <label for="email">E-mail ou téléphone</label>
+        <input type="text" id="email" name="email" autocomplete="username" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required />
+        <a href="#" class="forgot">Mot de passe oublié ?</a>
+      </div>
+
+      <button type="submit" class="btn-primary">Connexion</button>
+    </form>
+
+    <div class="divider">ou</div>
+
+    <button class="btn-google">
+      <!-- Google icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.27 0 5.9 1.14 7.85 2.99l5.84-5.84C34.18 3.49 29.44 1.5 24 1.5 14.83 1.5 7.1 7.1 3.97 15.07l6.8 5.28C12.37 14.05 17.72 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.5 24c0-1.64-.15-3.22-.42-4.75H24v9.02h12.68c-.55 2.96-2.2 5.46-4.68 7.13l7.18 5.57C43.18 37.13 46.5 31 46.5 24z"/>
+        <path fill="#FBBC05" d="M10.77 28.35A14.55 14.55 0 0 1 10 24c0-1.5.26-2.96.77-4.35l-6.8-5.28A22.52 22.52 0 0 0 1.5 24c0 3.65.87 7.1 2.47 10.13z"/>
+        <path fill="#34A853" d="M24 46.5c5.44 0 10-1.8 13.37-4.9l-7.18-5.57c-1.87 1.24-4.27 1.97-6.19 1.97-6.28 0-11.63-4.55-13.23-10.65l-6.77 5.28C7.1 40.9 14.83 46.5 24 46.5z"/>
+      </svg>
+      Continuer avec Google
+    </button>
+
+    <div class="register">
+      Nouveau sur LinkedIn ? <a href="#">Rejoignez-nous</a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#">Aide</a>
+  <a href="#">Confidentialité et conditions</a>
+  <a href="#">Publicité</a>
+  <a href="#">Services aux entreprises</a>
+  <a href="#">Télécharger l'application LinkedIn</a>
+  <a href="#">Plus</a>
+  <br/><br/>
+  LinkedIn Corporation © 2024
+</footer>
+
+</body>
+</html>
